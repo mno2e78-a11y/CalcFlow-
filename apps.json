@@ -1,0 +1,12 @@
+[
+  {
+    "name": "GIMP - GNU Image Manipulation Program",
+    "category": "Design & Photo Editing",
+    "platform": "Windows / macOS / Linux",
+    "desc_en": "Free and open-source raster graphics editor used for image retouching, editing, and free-form drawing.",
+    "desc_ar": "محرر صور مجاني ومفتوح المصدر احترافي لتعديل الصور والتصميم الجرافيكي كأقوى بديل لبرنامج فوتوشوب.",
+    "desc_fr": "Éditeur graphique gratuit et open-source pour la retouche photo et le dessin.",
+    "desc_es": "Editor de gráficos gratuito y de código abierto para retoque fotográfico y diseño.",
+    "url": "https://gimp.org"
+  }
+]
