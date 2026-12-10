@@ -2,8 +2,8 @@ import os
 import json
 import urllib.request
 
-github_api = "https://" + "https://github.com:>5000+topic:desktop-app&sort=updated&per_page=3"
-groq_api = "https://" + "https://groq.com"
+github_api = "https://github.com:>5000+topic:desktop-app&sort=updated&per_page=3"
+groq_api = "https://groq.com"
 
 req = urllib.request.Request(github_api, headers={"User-Agent": "CalcFlow-Bot"})
 repos = json.loads(urllib.request.urlopen(req).read().decode())["items"]
