@@ -1,0 +1,25 @@
+name: CalcFlow Software Bot
+
+on:
+  schedule:
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Python Bot
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 bot.py
+      - name: Save Changes
+        run: |
+          git config user.name "CalcFlow Bot"
+          git config user.email "bot@calcflow.app"
+          git add apps.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update apps" && git push)
