@@ -15,53 +15,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch and Translate New Free Software
+      - name: Run Bot Script
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: |
-          python3 - << 'EOF'
-          import os, json, urllib.request
-
-          req = urllib.request.Request(
-              "https://github.com:>5000+topic:desktop-app&sort=updated&per_page=3",
-              headers={"User-Agent": "CalcFlow-Bot"}
-          )
-          repos = json.loads(urllib.request.urlopen(req).read().decode())["items"]
-
-          with open("apps.json", "r", encoding="utf-8") as f:
-              apps = json.load(f)
-
-          existing_urls = {a["url"] for a in apps}
-
-          for r in repos:
-              url = r["html_url"]
-              if url in existing_urls:
-                  continue
-              name = r["name"]
-              desc = r.get("description") or "Free open-source desktop application"
-              prompt = f"Summarize this free open-source software in 4 languages as pure JSON with keys: name, category, platform, desc_en, desc_ar, desc_fr, desc_es. Software: {name} - {desc}"
-              payload = json.dumps({
-                  "model": "llama-3.3-70b-versatile",
-                  "messages": [{"role": "user", "content": prompt}],
-                  "response_format": {"type": "json_object"}
-              }).encode("utf-8")
-              g_req = urllib.request.Request(
-                  "https://groq.com",
-                  data=payload,
-                  headers={
-                      "Authorization": f"Bearer {os.environ['GROQ_API_KEY']}",
-                      "Content-Type": "application/json",
-                      "User-Agent": "CalcFlow-Bot"
-                  }
-              )
-              res = json.loads(urllib.request.urlopen(g_req).read().decode())
-              item = json.loads(res["choices"][0]["message"]["content"])
-              item["url"] = url
-              apps.insert(0, item)
-
-          with open("apps.json", "w", encoding="utf-8") as f:
-              json.dump(apps[:50], f, ensure_ascii=False, indent=2)
-          EOF
+        run: python3 bot.py
 
       - name: Commit and Push Updates
         run: |
