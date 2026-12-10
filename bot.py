@@ -2,10 +2,10 @@ import os
 import json
 import urllib.request
 
-github_api = "https://github.com:>5000+topic:desktop-app&sort=updated&per_page=3"
-groq_api = "https://groq.com"
+gh_url = "https://github.com"
+groq_url = "https://groq.com"
 
-req = urllib.request.Request(github_api, headers={"User-Agent": "CalcFlow-Bot"})
+req = urllib.request.Request(gh_url, headers={"User-Agent": "CalcFlow-Bot"})
 repos = json.loads(urllib.request.urlopen(req).read().decode())["items"]
 
 with open("apps.json", "r", encoding="utf-8") as f:
@@ -31,7 +31,7 @@ for r in repos:
     }).encode("utf-8")
 
     g_req = urllib.request.Request(
-        groq_api,
+        groq_url,
         data=payload,
         headers={
             "Authorization": f"Bearer {os.environ['GROQ_API_KEY']}",
