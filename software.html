@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free & Open-Source Software Directory - CalcFlow</title>
+    <meta name="description" content="Daily updated directory of the best free and open-source software with direct official download links.">
+    <script src="https://tailwindcss.com"></script>
+    <script src="lang.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold text-blue-600">Calc<span class="text-slate-900">Flow</span></a>
+            <div class="flex items-center gap-4">
+                <a href="index.html" data-i18n="nav_back" class="text-sm font-medium text-slate-600 hover:text-blue-600">← All Tools</a>
+                <select id="langSwitcher" onchange="setLanguage(this.value); renderApps();" class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="ar">🇸🇦 عربي</option>
+                    <option value="fr">🇫🇷 FR</option>
+                    <option value="es">🇪🇸 ES</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <!-- Ad Slot Top -->
+        <div class="bg-slate-200/70 border border-dashed border-slate-300 rounded-lg h-24 mb-8 flex items-center justify-center text-xs text-slate-400">
+            <!-- PASTE ADSENSE CODE HERE -->
+            Advertisement Space
+        </div>
+
+        <div class="text-center mb-10">
+            <h1 id="pageTitle" class="text-3xl font-extrabold text-slate-900 mb-2">Free & Open-Source Software Directory</h1>
+            <p id="pageSub" class="text-slate-600">Updated daily with verified free software from official sources.</p>
+        </div>
+
+        <div id="appsGrid" class="grid md:grid-cols-2 gap-6"></div>
+    </main>
+
+    <script>
+        let appsData = [];
+        const uiText = {
+            en: { title: "Free & Open-Source Software Directory", sub: "Updated daily with verified free software from official sources.", btn: "Official Download ↗" },
+            ar: { title: "دليل البرامج المجانية ومفتوحة المصدر", sub: "قائمة محدثة يومياً بأفضل البرامج المجانية بروابط تحميل رسمية وآمنة.", btn: "تحميل من المصدر الرسمي ↗" },
+            fr: { title: "Répertoire de Logiciels Gratuits et Open-Source", sub: "Mis à jour quotidiennement avec des liens officiels sécurisés.", btn: "Téléchargement Officiel ↗" },
+            es: { title: "Directorio de Software Gratuito y Código Abierto", sub: "Actualizado diariamente con enlaces oficiales verificados.", btn: "Descarga Oficial ↗" }
+        };
+
+        async function loadApps() {
+            const res = await fetch('apps.json?t=' + Date.now());
+            appsData = await res.json();
+            renderApps();
+        }
+
+        function renderApps() {
+            const lang = localStorage.getItem("calcflow_lang") || "en";
+            const t = uiText[lang] || uiText.en;
+            document.getElementById("pageTitle").innerText = t.title;
+            document.getElementById("pageSub").innerText = t.sub;
+
+            const grid = document.getElementById("appsGrid");
+            grid.innerHTML = appsData.map(app => `
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <span class="bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full">${app.category}</span>
+                            <span class="text-xs text-slate-400 font-medium">${app.platform}</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-slate-900 mb-2">${app.name}</h2>
+                        <p class="text-sm text-slate-600 mb-6">${app['desc_' + lang] || app.desc_en}</p>
+                    </div>
+                    <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="inline-block text-center bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-blue-600 transition">${t.btn}</a>
+                </div>
+            `).join('');
+        }
+
+        loadApps();
+    </script>
+</body>
+</html>
