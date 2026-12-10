@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "path": "/", "title": "CalcFlow — Fast tools for everyday answers" },
+    { "path": "/percentage.html", "title": "Percentage Calculator — CalcFlow" },
+    { "path": "/words.html", "title": "Word Counter — CalcFlow" },
+    { "path": "/password.html", "title": "Password Generator — CalcFlow" },
+    { "path": "/age.html", "title": "Age Calculator — CalcFlow" },
+    { "path": "/image-compressor.html", "title": "Image Compressor — CalcFlow" },
+    { "path": "/qr.html", "title": "QR Code Generator — CalcFlow" },
+    { "path": "/bmi.html", "title": "BMI Calculator — CalcFlow" },
+    { "path": "/discount-vat.html", "title": "Discount and VAT Calculator — CalcFlow" },
+    { "path": "/privacy.html", "title": "CalcFlow Privacy Policy" }
+  ]
+}

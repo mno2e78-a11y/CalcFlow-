@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace __PUBLIC_ORIGIN__ with the final HTTPS Vercel domain before publishing.
+Sitemap: __PUBLIC_ORIGIN__/sitemap.xml

@@ -1,0 +1,22 @@
+{
+  "name": "CalcFlow — Fast Micro-Tools",
+  "short_name": "CalcFlow",
+  "description": "Fast, private, client-side calculators and everyday browser tools.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#5b5ce2",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
